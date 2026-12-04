@@ -3,9 +3,9 @@ Play ruled surface
 
 Demo: https://r.tiye.me/Quatrefoil-GL/play-ruled-surface/
 
-### Calcit 0.53.0 使用说明
+### Calcit 0.58.2 使用说明
 
-使用正式 Calcit 和 `@calcit/procs` 0.53.0、Quatrefoil 0.3.13、Touch Control 0.0.51、Quaternion 0.2.32 和 Pointed Prompt 0.0.38。升级后请重新安装依赖并构建。
+使用正式 Calcit 和 `@calcit/procs` 0.58.2、Quatrefoil 0.3.13、Touch Control 0.0.51、Quaternion 0.2.32 和 Pointed Prompt 0.0.38。升级后请重新安装依赖并构建。
 
 ### Calcit 0.45.1 使用说明
 
