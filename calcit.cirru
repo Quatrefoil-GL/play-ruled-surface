@@ -835,7 +835,7 @@
           :examples $ []
           :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn main! () (load-console-formatter!) (inject-tree-methods)
+          :code $ quote $ defn main! () (calcit.js/load-console-formatter!) (inject-tree-methods)
             set-perspective-camera! $ {} (:fov 45) (:near 0.1) (:far 1000)
               :position $ [] 0 0 100
               :aspect $ / (quatrefoil.core/js-number js/window.innerWidth) (quatrefoil.core/js-number js/window.innerHeight)
@@ -844,7 +844,7 @@
               init-renderer! canvas-el $ {} (:background 0x110022) (:shadow-map? false)
             render-app!
             add-watch! *store :changes $ fn (store prev) (render-app!)
-            set! js/window.onkeydown handle-key-event
+            calcit.js/set! js/window.onkeydown handle-key-event
             render-control!
             handle-control-events
             init-controls!
@@ -858,7 +858,7 @@
               do (hud! |ok~ nil) (clear-cache!) (clear-control-loop!) (handle-control-events) (remove-watch! *store :changes)
                 add-watch! *store :changes $ fn (store prev) (render-app!)
                 render-app!
-                set! js/window.onkeydown handle-key-event
+                calcit.js/set! js/window.onkeydown handle-key-event
                 println "|Code updated."
             , &unit
           :examples $ []
