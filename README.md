@@ -5,7 +5,9 @@ Demo: https://r.tiye.me/Quatrefoil-GL/play-ruled-surface/
 
 ### Calcit 0.61.0 使用说明
 
-使用配对的正式 Calcit CLI 和 `@calcit/procs` 0.61.0（setup-calcit v1.5.2、caps 0.1.2）。已通过 strict 校验与前端构建，本次未重新进行浏览器验收。
+使用配对的正式 Calcit CLI 和 `@calcit/procs` 0.61.0（setup-calcit v1.5.2、caps 0.1.2）。Quatrefoil 升至正式 0.3.15，并配对 Touch Control 0.0.52、Quaternion 0.2.36 和 Pointed Prompt 0.0.39；更新后请重新安装依赖。旋轮线参数回调明确接收 Number，原状态和计算保持。
+
+Calcit 0.62.0-alpha.4 的全定义检查通过，但 JS 生成仍被开放类型审计阻塞，本次尚未完成 0.62 升级。本地浏览器默认场景仍非常小，按 W 后未观察到明显变化；完整场景、参数控件、VR 和跨设备表现尚未验收。
 
 ### Calcit 0.58.2 使用说明
 
