@@ -280,7 +280,9 @@
             let
                 cursor $ :path states
                 state $ .unwrap-or (:data states)
-                  {} (:shape :zero) (:r1 10) (:theta1 0.09) (:r2 5) (:theta2 0.12) (:r3 0) (:theta3 0.16) (:size 600) (:v 1) (:jump 10)
+                  assert-type
+                    {} (:shape :zero) (:r1 10) (:theta1 0.09) (:r2 5) (:theta2 0.12) (:r3 0) (:theta3 0.16) (:size 600) (:v 1) (:jump 10)
+                    Map Tag app.updater/SceneValue
                 r1 $ quatrefoil.util.core/require-decoded $ try-decode-map-as
                     get state :r1
                     , .unwrap
@@ -327,33 +329,57 @@
                       :position $ [] 50 20 0
                       :bound $ [] 1 20
                     fn (v d!)
+                      hint-fn $ Fn Number
+                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
+                        -> Unit
+                        :features :state
                       d! cursor $ assoc state :r1 v
                   comp-value
                     {} (:label |r2) (:radius 1) (:speed 0.2) (:fract-length 2) (:opacity 0.8) (:show-text? true) (:color color) (:value r2)
                       :position $ [] 50 25 0
                       :bound $ [] 1 r1
                     fn (v d!)
+                      hint-fn $ Fn Number
+                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
+                        -> Unit
+                        :features :state
                       d! cursor $ assoc state :r2 v
                   comp-value
                     {} (:label |r3) (:radius 1) (:speed 0.2) (:fract-length 2) (:opacity 0.8) (:show-text? true) (:color color) (:value r3)
                       :position $ [] 50 30 0
                       :bound $ [] 0 r2
                     fn (v d!)
+                      hint-fn $ Fn Number
+                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
+                        -> Unit
+                        :features :state
                       d! cursor $ assoc state :r3 v
                   comp-value
                     {} (:label |th1) (:radius 1) (:speed 0.0003) (:opacity 0.8) (:show-text? true) (:fract-length 4) (:bound theta-bound) (:color color) (:value theta1)
                       :position $ [] 30 20 0
                     fn (v d!)
+                      hint-fn $ Fn Number
+                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
+                        -> Unit
+                        :features :state
                       d! cursor $ assoc state :theta1 v
                   comp-value
                     {} (:label |th2) (:radius 1) (:speed 0.0003) (:opacity 0.8) (:show-text? true) (:fract-length 4) (:bound theta-bound) (:color color) (:value theta2)
                       :position $ [] 30 25 0
                     fn (v d!)
+                      hint-fn $ Fn Number
+                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
+                        -> Unit
+                        :features :state
                       d! cursor $ assoc state :theta2 v
                   comp-value
                     {} (:label |th3) (:radius 1) (:speed 0.001) (:opacity 0.8) (:show-text? true) (:fract-length 4) (:bound theta-bound) (:color color) (:value theta3)
                       :position $ [] 30 30 0
                     fn (v d!)
+                      hint-fn $ Fn Number
+                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
+                        -> Unit
+                        :features :state
                       d! cursor $ assoc state :theta3 v
                 group
                   {} $ :position $ [] -10 15 0
@@ -363,6 +389,10 @@
                       :value jump
                       :position $ [] 40 10 0
                     fn (v d!)
+                      hint-fn $ Fn Number
+                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
+                        -> Unit
+                        :features :state
                       d! cursor $ assoc state :jump v
                   comp-value
                     {} (:radius 1) (:speed 0.1) (:opacity 0.8) (:show-text? true) (:label |v) (:fract-length 2) (:color color)
@@ -370,6 +400,10 @@
                       :value v
                       :position $ [] 50 10 0
                     fn (v d!)
+                      hint-fn $ Fn Number
+                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
+                        -> Unit
+                        :features :state
                       d! cursor $ assoc state :v v
                   comp-value
                     {} (:radius 1) (:speed 10) (:opacity 0.8) (:show-text? true) (:label |size) (:fract-length 0) (:color color)
@@ -377,6 +411,10 @@
                       :value size
                       :position $ [] 60 10 0
                     fn (v d!)
+                      hint-fn $ Fn Number
+                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
+                        -> Unit
+                        :features :state
                       d! cursor $ assoc state :size v
                 line-segments $ {}
                   :segments $ gen-trail r1 theta1 r2 theta2 r3 theta3 size jump v
