@@ -74,7 +74,7 @@
           :code $ quote $ defn generate-segment ()
             let
                 rand-fn $ js-cast rand $ Fn Number (-> Number)
-                rand-between-fn $ js-cast rand-between $ Fn Number Number (-> Number)
+                rand-between-fn $ js-cast rand_between $ Fn Number Number (-> Number)
                 r 50
                 bottom 8
                 dy $ - (rand-fn bottom) r
@@ -122,7 +122,7 @@
             quatrefoil.app.materials :refer $ cover-line
             quaternion.core :refer $ quaternion &q+ &q- &q*
             app.comp.tabs :refer $ comp-tabs
-            |@calcit/std :refer $ rand-between rand
+            |@calcit/std :refer $ rand rand_between
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
         'comp-container $ %{} 'CodeEntry (:doc |)
@@ -838,7 +838,7 @@
           :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
-            (js-cast inject-tree-methods (Fn (-> Unit)))
+            (js-cast inject_tree_methods (Fn (-> Unit)))
             set-perspective-camera! $ {} (:fov 45) (:near 0.1) (:far 1000)
               :position $ [] 0 0 100
               :aspect $ / (quatrefoil.core/js-number js/window.innerWidth) (quatrefoil.core/js-number js/window.innerHeight)
@@ -878,7 +878,6 @@
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.main
           :require
-            |@quatrefoil/utils :refer $ inject-tree-methods
             quatrefoil.core :refer $ render-canvas! init-controls! *global-tree clear-cache! init-renderer! handle-key-event handle-control-events
             app.comp.container :refer $ comp-container
             app.updater :refer $ updater
@@ -887,6 +886,7 @@
             |bottom-tip :default hud!
             |./calcit.build-errors :default build-errors
             quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
+            |@quatrefoil/utils :refer $ inject_tree_methods
     'app.updater $ %{} 'FileEntry
       :defs $ {}
         'SceneCursor $ %{} 'CodeEntry (:doc |)
