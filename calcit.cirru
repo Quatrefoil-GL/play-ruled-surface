@@ -25,28 +25,36 @@
                   :position $ [] 0 0 0
                   :material $ {} (:kind :mesh-lambert) (:color 0x808080) (:opacity 0.6)
                   :on $ {} $ :click
-                    fn (e d!)
+                    quatrefoil.schema/EventHandler :click $ fn (e d!)
+                      hint-fn $ Fn js-ffi.browser/EventHost quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       let
                           pairs $ -> (range 50)
-                            map $ fn (idx) (generate-segment)
+                            map $ fn (idx)
+                              let
+                                  pair $ generate-segment
+                                  p1 $ :p1 pair
+                                  p2 $ :p2 pair
+                                  angle $ :angle pair
+                                match p1 $
+                                  :quaternion w1 x1 y1 z1
+                                  match p2 $
+                                    :quaternion w2 x2 y2 z2
+                                    [] w1 x1 y1 z1 w2 x2 y2 z2 angle
                         d! cursor $ assoc state :fibers pairs
                 group ({}) & $ ->
                   quatrefoil.util.core/require-decoded $ try-decode-map-as
                       get state :fibers
                       , .unwrap
-                    List app.comp.chord-fiber/ChordPair
-                  map $ fn (pair)
+                    List $ List Number
+                  map $ fn (nums)
                     let
-                        p1 $ :p1 pair
-                        p2 $ :p2 pair
-                        angle $ :angle pair
+                        n-at $ fn (i)
+                          hint-fn $ Fn Number $ -> Number
+                          .unwrap-or (nth nums i) 0
+                        p1 $ quaternion.core/quaternion (n-at 0) (n-at 1) (n-at 2) (n-at 3)
+                        p2 $ quaternion.core/quaternion (n-at 4) (n-at 5) (n-at 6) (n-at 7)
+                        angle $ n-at 8
                       group ({})
-                        ; sphere $ {} (:position p1) (:radius 1) (:width-segments 10) (:height-segments 10)
-                          :position $ [] 0 0 0
-                          :material $ {} (:kind :mesh-lambert) (:color 0xff8080) (:opacity 0.6)
-                        ; sphere $ {} (:position p2) (:radius 1) (:width-segments 10) (:height-segments 10)
-                          :position $ [] 0 0 0
-                          :material $ {} (:kind :mesh-lambert) (:color 0x8080ff) (:opacity 0.2) (:transparent true)
                         mesh-line $ {}
                           :points $ map (lerp-chord p1 p2)
                             fn (q)
@@ -56,26 +64,24 @@
                           :position $ [] 0 0 0
                           :material $ {} (:kind :mesh-line)
                             :color $ hslx
-                              -> angle (/ &PI) (* 180)
-                              , 90 $ quatrefoil.core/js-number (rand-between 40 75)
+                              * 360 $ / angle $ * 2 &PI
+                              , 80 70
+                            :opacity 0.5
                             :transparent true
-                            :opacity 0.9
-                            :depthTest true
-                            :lineWidth 0.5
           :examples $ []
           :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Shape) (:features :js-ffi)
         'generate-segment $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn generate-segment ()
             let
+                rand-fn $ js-cast rand $ Fn Number (-> Number)
+                rand-between-fn $ js-cast rand-between $ Fn Number Number (-> Number)
                 r 50
                 bottom 8
-                dy $ -
-                  quatrefoil.core/js-number $ rand bottom
-                  , r
-                dy2 $ - r $ quatrefoil.core/js-number
-                  rand $ - (* 2 r) bottom
-                angle $ quatrefoil.core/js-number $ rand-between 0 (* 2 &PI)
-                angle2 $ quatrefoil.core/js-number $ rand-between 0 (* 2 &PI)
+                dy $ - (rand-fn bottom) r
+                dy2 $ - r $ rand-fn
+                  - (* 2 r) bottom
+                angle $ rand-between-fn 0 $ * 2 &PI
+                angle2 $ rand-between-fn 0 $ * 2 &PI
                 r1 $ sqrt $ - (* r r) (* dy dy)
                 p1 $ quaternion 0
                   * r1 $ cos angle
@@ -138,22 +144,22 @@
                   comp-tabs
                     app.comp.tabs/TabsOptions :tabs ([] :ruled-surface :fractal-line :fractal-tree :chord-fiber :cycloid-mesh) :selected tab :position $ quaternion.vector/v3 -20 0 -30
                     fn (tab d!)
-                      hint-fn $ Fn Tag
-                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit)
-                        -> Unit
+                      hint-fn $ Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :tab tab
-                  decode-map-as
-                    match tab
-                      :ruled-surface $ comp-ruled-surface $ app.updater/read-scene-cursor store :ruled
-                      :fractal-line $ comp-fractal-line $ app.updater/read-scene-cursor store :fractal-line
-                      :fractal-tree $ comp-fractal-tree $ app.updater/read-scene-cursor store :fractal-tree
-                      :chord-fiber $ comp-chord-fiber $ app.updater/read-scene-cursor store :chord-fiber
-                      :cycloid-mesh $ comp-cycloid-mesh $ app.updater/read-scene-cursor store :cycloid
-                      _ $ text $ {} (:size 2) (:depth 0.5)
-                        :text $ str "|Unknown tab " tab
-                        :position $ [] 0 0 0
-                        :material $ {} (:kind :mesh-lambert) (:color 0xffff33) (:opacity 1)
-                    , 'quatrefoil.schema/RenderTree
+                  match tab
+                    :ruled-surface $ group ({})
+                      comp-ruled-surface $ app.updater/read-scene-cursor store :ruled
+                    :fractal-line $ group ({})
+                      comp-fractal-line $ app.updater/read-scene-cursor store :fractal-line
+                    :fractal-tree $ group ({})
+                      comp-fractal-tree $ app.updater/read-scene-cursor store :fractal-tree
+                    :chord-fiber $ comp-chord-fiber $ app.updater/read-scene-cursor store :chord-fiber
+                    :cycloid-mesh $ group ({})
+                      comp-cycloid-mesh $ app.updater/read-scene-cursor store :cycloid
+                    _ $ text $ {} (:size 2) (:depth 0.5)
+                      :text $ str "|Unknown tab " tab
+                      :material $ {} (:kind :mesh-lambert) (:color 0xffff33) (:opacity 1)
+                      :position $ [] 0 0 0
                   group
                     {} $ :position $ [] -10 0 20
                     point-light $ {} (:color 0xffff33) (:intensity 2) (:distance 100)
@@ -199,30 +205,22 @@
                 comp-pin-point
                   {} (:speed 0.1) (:color 0xffffaa) (:position s0)
                   fn (p d!)
-                    hint-fn $ Fn vector/V3
-                      Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit)
-                      -> Unit
+                    hint-fn $ Fn vector/V3 quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :s0 p
                 comp-pin-point
                   {} (:speed 0.1) (:color 0xffffaa) (:position s1)
                   fn (p d!)
-                    hint-fn $ Fn vector/V3
-                      Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit)
-                      -> Unit
+                    hint-fn $ Fn vector/V3 quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :s1 p
                 comp-pin-point
                   {} (:speed 0.1) (:color 0xffffaa) (:position e0)
                   fn (p d!)
-                    hint-fn $ Fn vector/V3
-                      Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit)
-                      -> Unit
+                    hint-fn $ Fn vector/V3 quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :e0 p
                 comp-pin-point
                   {} (:speed 0.1) (:color 0xffffaa) (:position e1)
                   fn (p d!)
-                    hint-fn $ Fn vector/V3
-                      Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit)
-                      -> Unit
+                    hint-fn $ Fn vector/V3 quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :e1 p
                 line $ {}
                   :points $ map ([] s0 e0)
@@ -258,7 +256,7 @@
                           * 360 $ quatrefoil.core/js-number $ js/Math.random
                           , 100 80
           :examples $ []
-          :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Component) (:features :js-ffi :state)
+          :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Component) (:features :io :js-ffi :state)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.comp.container
           :require
@@ -329,57 +327,39 @@
                       :position $ [] 50 20 0
                       :bound $ [] 1 20
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
-                        -> Unit
-                        :features :state
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :r1 v
                   comp-value
                     {} (:label |r2) (:radius 1) (:speed 0.2) (:fract-length 2) (:opacity 0.8) (:show-text? true) (:color color) (:value r2)
                       :position $ [] 50 25 0
                       :bound $ [] 1 r1
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
-                        -> Unit
-                        :features :state
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :r2 v
                   comp-value
                     {} (:label |r3) (:radius 1) (:speed 0.2) (:fract-length 2) (:opacity 0.8) (:show-text? true) (:color color) (:value r3)
                       :position $ [] 50 30 0
                       :bound $ [] 0 r2
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
-                        -> Unit
-                        :features :state
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :r3 v
                   comp-value
                     {} (:label |th1) (:radius 1) (:speed 0.0003) (:opacity 0.8) (:show-text? true) (:fract-length 4) (:bound theta-bound) (:color color) (:value theta1)
                       :position $ [] 30 20 0
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
-                        -> Unit
-                        :features :state
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :theta1 v
                   comp-value
                     {} (:label |th2) (:radius 1) (:speed 0.0003) (:opacity 0.8) (:show-text? true) (:fract-length 4) (:bound theta-bound) (:color color) (:value theta2)
                       :position $ [] 30 25 0
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
-                        -> Unit
-                        :features :state
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :theta2 v
                   comp-value
                     {} (:label |th3) (:radius 1) (:speed 0.001) (:opacity 0.8) (:show-text? true) (:fract-length 4) (:bound theta-bound) (:color color) (:value theta3)
                       :position $ [] 30 30 0
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
-                        -> Unit
-                        :features :state
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :theta3 v
                 group
                   {} $ :position $ [] -10 15 0
@@ -389,10 +369,7 @@
                       :value jump
                       :position $ [] 40 10 0
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
-                        -> Unit
-                        :features :state
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :jump v
                   comp-value
                     {} (:radius 1) (:speed 0.1) (:opacity 0.8) (:show-text? true) (:label |v) (:fract-length 2) (:color color)
@@ -400,10 +377,7 @@
                       :value v
                       :position $ [] 50 10 0
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
-                        -> Unit
-                        :features :state
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :v v
                   comp-value
                     {} (:radius 1) (:speed 10) (:opacity 0.8) (:show-text? true) (:label |size) (:fract-length 0) (:color color)
@@ -411,17 +385,14 @@
                       :value size
                       :position $ [] 60 10 0
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit) (:features :state)
-                        -> Unit
-                        :features :state
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :size v
                 line-segments $ {}
                   :segments $ gen-trail r1 theta1 r2 theta2 r3 theta3 size jump v
                   :position $ [] 0 0 0
                   :material $ {} (:kind :line-basic) (:color 0xffc6a0) (:transparent true) (:opacity 0.8) (:linewidth 0.1)
           :examples $ []
-          :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Shape)
+          :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Shape) (:features :io :js-ffi :state)
         'gen-trail $ %{} 'CodeEntry
           :doc "|Generate a list of fixed endpoint pairs; each endpoint is an xyz Number Tuple. Preserve point order and the original cycloid formula."
           :code $ quote $ defn gen-trail
@@ -518,9 +489,7 @@
                     [] :ice :fly-city :cable-stayed :water-caltrop :lamp-tree :wormhole :fold-snow :ingot :chain :brozing :try
                     , :position $ quaternion.vector/v3 -35 20 -30
                   fn (tab d!)
-                    hint-fn $ Fn Tag
-                      Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit)
-                      -> Unit
+                    hint-fn $ Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :shape tab
                 line $ {}
                   :points $ prepend
@@ -533,7 +502,7 @@
                   :position $ [] 5 -10 0
                   :material $ {} (:kind :line-basic) (:color 0xffa6a0) (:transparent true) (:opacity 0.6) (:linewidth 0.1)
           :examples $ []
-          :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Shape) (:features :io :js-ffi)
+          :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Shape) (:features :io :js-ffi :state)
         'fold-line2 $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn fold-line2 (level base v a b full' minimal-seg)
             let
@@ -723,9 +692,7 @@
                 comp-tabs
                   app.comp.tabs/TabsOptions :selected shape :tabs ([] :tree :cubes :umbrella3 :umbrella4 :crystal :try) :position $ quaternion.vector/v3 -55 20 0
                   fn (tab d!)
-                    hint-fn $ Fn Tag
-                      Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit)
-                      -> Unit
+                    hint-fn $ Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :shape tab
                 line-segments $ {}
                   :segments $ map (build-fractal-tree shape)
@@ -737,7 +704,7 @@
                   :position $ [] 0 0 0
                   :material $ {} (:kind :line-basic) (:color 0xffb6b0) (:transparent true) (:opacity 0.4) (:linewidth 0.3)
           :examples $ []
-          :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Shape) (:features :io)
+          :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Shape) (:features :io :js-ffi :state)
         'expand-branch3 $ %{} 'CodeEntry
           :doc "|Expand the original three-branch recursion into fixed two-Quaternion segments without changing cutoff or traversal order."
           :code $ quote $ defn expand-branch3 (level from v a b c minimal-seg)
@@ -823,10 +790,8 @@
                         :opacity 0.5
                         :transparent true
                       :event $ {} $ :click
-                        fn (e d!)
-                          hint-fn $ Fn js-ffi.browser/MouseEventHost
-                            Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit)
-                            -> Unit
+                        quatrefoil.schema/EventHandler :click $ fn (e d!)
+                          hint-fn $ Fn js-ffi.browser/EventHost quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                           on-change tab d!
                     text $ {}
                       :text $ str tab
@@ -836,10 +801,9 @@
                       :depth 0.1
           :examples $ []
           :schema $ quote $ Fn TabsOptions
-            Fn Tag
-              Fn (List Tag) (Map Tag app.updater/SceneValue) (-> Unit)
-              -> Unit
+            Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
             -> quatrefoil.schema/Component
+            :features :io :js-ffi :state
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.comp.tabs
           :require
@@ -873,13 +837,15 @@
           :examples $ []
           :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn main! () (calcit.js/load-console-formatter!) (inject-tree-methods)
+          :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
+            (js-cast inject-tree-methods (Fn (-> Unit)))
             set-perspective-camera! $ {} (:fov 45) (:near 0.1) (:far 1000)
               :position $ [] 0 0 100
               :aspect $ / (quatrefoil.core/js-number js/window.innerWidth) (quatrefoil.core/js-number js/window.innerHeight)
             let
                 canvas-el $ js/document.querySelector |canvas
-              init-renderer! canvas-el $ {} (:background 0x110022) (:shadow-map? false)
+              init-renderer! (js-ffi.contract/expect-object |canvas canvas-el)
+                {} (:background 0x110022) (:shadow-map? false)
             render-app!
             add-watch! *store :changes $ fn (store prev) (render-app!)
             calcit.js/set! js/window.onkeydown handle-key-event
@@ -892,12 +858,15 @@
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (js-present? build-errors) (hud! |error build-errors)
-              do (hud! |ok~ nil) (clear-cache!) (clear-control-loop!) (handle-control-events) (remove-watch! *store :changes)
-                add-watch! *store :changes $ fn (store prev) (render-app!)
-                render-app!
-                calcit.js/set! js/window.onkeydown handle-key-event
-                println "|Code updated."
+            let
+                show! $ js-cast hud! $ Fn String (JsNullish String) (-> Unit)
+              if (js-present? build-errors)
+                show! |error $ str build-errors
+                do (show! |ok~ nil) (clear-cache!) (clear-control-loop!) (handle-control-events) (remove-watch! *store :changes)
+                  add-watch! *store :changes $ fn (store prev) (render-app!)
+                  render-app!
+                  calcit.js/set! js/window.onkeydown handle-key-event
+                  println "|Code updated."
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
@@ -933,7 +902,8 @@
           :examples $ []
           :schema $ quote StructDef
         'SceneValue $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defunion SceneValue Tag Number quaternion.vector/V3 (List app.comp.chord-fiber/ChordPair)
+          :code $ quote $ defunion SceneValue Tag Number quaternion.vector/V3
+            List $ List Number
           :examples $ []
           :schema $ quote UnionDef
         'empty-scene-state $ %{} 'CodeEntry (:doc |)
