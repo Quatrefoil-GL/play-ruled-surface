@@ -833,9 +833,10 @@
                     reset! *store $ updater @*store cursor next-state
                   reset! *store @*store
                 , &unit
+            render-app!
             , &unit
           :examples $ []
-          :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :state) (:open :decode)
+          :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :io :js-ffi :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
             (js-cast inject_tree_methods (Fn (-> Unit)))
@@ -847,7 +848,6 @@
               init-renderer! (js-ffi.contract/expect-object |canvas canvas-el)
                 {} (:background 0x110022) (:shadow-map? false)
             render-app!
-            add-watch! *store :changes $ fn (store prev) (render-app!)
             calcit.js/set! js/window.onkeydown handle-key-event
             render-control!
             handle-control-events
@@ -862,11 +862,7 @@
                 show! $ js-cast hud! $ Fn String (JsNullish String) (-> Unit)
               if (js-present? build-errors)
                 show! |error $ str build-errors
-                do (show! |ok~ nil) (clear-cache!) (clear-control-loop!) (handle-control-events) (remove-watch! *store :changes)
-                  add-watch! *store :changes $ fn (store prev) (render-app!)
-                  render-app!
-                  calcit.js/set! js/window.onkeydown handle-key-event
-                  println "|Code updated."
+                do (show! |ok~ nil) (clear-cache!) (clear-control-loop!) (handle-control-events) (render-app!) (calcit.js/set! js/window.onkeydown handle-key-event) (println "|Code updated.")
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
