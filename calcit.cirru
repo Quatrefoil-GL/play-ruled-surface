@@ -26,7 +26,7 @@
                   :material $ {} (:kind :mesh-lambert) (:color 0x808080) (:opacity 0.6)
                   :on $ {} $ :click
                     quatrefoil.schema/EventHandler :click $ fn (e d!)
-                      hint-fn $ Fn js-ffi.browser/EventHost quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn js-ffi.browser/EventHost quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       let
                           pairs $ -> (range 50)
                             map $ fn (idx)
@@ -49,7 +49,7 @@
                   map $ fn (nums)
                     let
                         n-at $ fn (i)
-                          hint-fn $ Fn Number $ -> Number
+                          fn-type $ Fn Number $ -> Number
                           .unwrap-or (nth nums i) 0
                         p1 $ quaternion.core/quaternion (n-at 0) (n-at 1) (n-at 2) (n-at 3)
                         p2 $ quaternion.core/quaternion (n-at 4) (n-at 5) (n-at 6) (n-at 7)
@@ -144,7 +144,7 @@
                   comp-tabs
                     app.comp.tabs/TabsOptions :tabs ([] :ruled-surface :fractal-line :fractal-tree :chord-fiber :cycloid-mesh) :selected tab :position $ quaternion.vector/v3 -20 0 -30
                     fn (tab d!)
-                      hint-fn $ Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :tab tab
                   match tab
                     :ruled-surface $ group ({})
@@ -205,22 +205,22 @@
                 comp-pin-point
                   {} (:speed 0.1) (:color 0xffffaa) (:position s0)
                   fn (p d!)
-                    hint-fn $ Fn vector/V3 quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                    fn-type $ Fn vector/V3 quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :s0 p
                 comp-pin-point
                   {} (:speed 0.1) (:color 0xffffaa) (:position s1)
                   fn (p d!)
-                    hint-fn $ Fn vector/V3 quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                    fn-type $ Fn vector/V3 quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :s1 p
                 comp-pin-point
                   {} (:speed 0.1) (:color 0xffffaa) (:position e0)
                   fn (p d!)
-                    hint-fn $ Fn vector/V3 quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                    fn-type $ Fn vector/V3 quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :e0 p
                 comp-pin-point
                   {} (:speed 0.1) (:color 0xffffaa) (:position e1)
                   fn (p d!)
-                    hint-fn $ Fn vector/V3 quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                    fn-type $ Fn vector/V3 quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :e1 p
                 line $ {}
                   :points $ map ([] s0 e0)
@@ -327,39 +327,39 @@
                       :position $ [] 50 20 0
                       :bound $ [] 1 20
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :r1 v
                   comp-value
                     {} (:label |r2) (:radius 1) (:speed 0.2) (:fract-length 2) (:opacity 0.8) (:show-text? true) (:color color) (:value r2)
                       :position $ [] 50 25 0
                       :bound $ [] 1 r1
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :r2 v
                   comp-value
                     {} (:label |r3) (:radius 1) (:speed 0.2) (:fract-length 2) (:opacity 0.8) (:show-text? true) (:color color) (:value r3)
                       :position $ [] 50 30 0
                       :bound $ [] 0 r2
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :r3 v
                   comp-value
                     {} (:label |th1) (:radius 1) (:speed 0.0003) (:opacity 0.8) (:show-text? true) (:fract-length 4) (:bound theta-bound) (:color color) (:value theta1)
                       :position $ [] 30 20 0
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :theta1 v
                   comp-value
                     {} (:label |th2) (:radius 1) (:speed 0.0003) (:opacity 0.8) (:show-text? true) (:fract-length 4) (:bound theta-bound) (:color color) (:value theta2)
                       :position $ [] 30 25 0
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :theta2 v
                   comp-value
                     {} (:label |th3) (:radius 1) (:speed 0.001) (:opacity 0.8) (:show-text? true) (:fract-length 4) (:bound theta-bound) (:color color) (:value theta3)
                       :position $ [] 30 30 0
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :theta3 v
                 group
                   {} $ :position $ [] -10 15 0
@@ -369,7 +369,7 @@
                       :value jump
                       :position $ [] 40 10 0
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :jump v
                   comp-value
                     {} (:radius 1) (:speed 0.1) (:opacity 0.8) (:show-text? true) (:label |v) (:fract-length 2) (:color color)
@@ -377,7 +377,7 @@
                       :value v
                       :position $ [] 50 10 0
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :v v
                   comp-value
                     {} (:radius 1) (:speed 10) (:opacity 0.8) (:show-text? true) (:label |size) (:fract-length 0) (:color color)
@@ -385,7 +385,7 @@
                       :value size
                       :position $ [] 60 10 0
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :size v
                 line-segments $ {}
                   :segments $ gen-trail r1 theta1 r2 theta2 r3 theta3 size jump v
@@ -399,7 +399,7 @@
             r1 theta1 r2 theta2 r3 theta3 size jump v
             let
                 calc-position $ fn (idx)
-                  hint-fn $ Fn Number $ -> (Tuple Number Number Number)
+                  fn-type $ Fn Number $ -> (Tuple Number Number Number)
                   let
                       t $ &* idx v
                       v1 $ vector/v3
@@ -417,7 +417,7 @@
                       (:v3 x y z) ([] x y z)
               -> (range size)
                 map $ fn (idx)
-                  hint-fn $ Fn Number $ ->
+                  fn-type $ Fn Number $ ->
                     Tuple (Tuple Number Number Number) (Tuple Number Number Number)
                   [] (calc-position idx)
                     calc-position $ + idx jump
@@ -489,7 +489,7 @@
                     [] :ice :fly-city :cable-stayed :water-caltrop :lamp-tree :wormhole :fold-snow :ingot :chain :brozing :try
                     , :position $ quaternion.vector/v3 -35 20 -30
                   fn (tab d!)
-                    hint-fn $ Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                    fn-type $ Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :shape tab
                 line $ {}
                   :points $ prepend
@@ -692,7 +692,7 @@
                 comp-tabs
                   app.comp.tabs/TabsOptions :selected shape :tabs ([] :tree :cubes :umbrella3 :umbrella4 :crystal :try) :position $ quaternion.vector/v3 -55 20 0
                   fn (tab d!)
-                    hint-fn $ Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                    fn-type $ Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                     d! cursor $ assoc state :shape tab
                 line-segments $ {}
                   :segments $ map (build-fractal-tree shape)
@@ -791,7 +791,7 @@
                         :transparent true
                       :event $ {} $ :click
                         quatrefoil.schema/EventHandler :click $ fn (e d!)
-                          hint-fn $ Fn js-ffi.browser/EventHost quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                          fn-type $ Fn js-ffi.browser/EventHost quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                           on-change tab d!
                     text $ {}
                       :text $ str tab
