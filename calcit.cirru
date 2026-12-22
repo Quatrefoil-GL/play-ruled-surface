@@ -3,18 +3,15 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |touch-control/ |pointed-prompt/ |quatrefoil/ |quaternion/
-      :type-slots $ {}
   :files $ {}
     'app.comp.chord-fiber $ %{} 'FileEntry
       :defs $ {}
-        'ChordPair $ %{} 'CodeEntry (:doc |)
+        'ChordPair $ %{} 'CodeEntry
           :code $ quote $ defstruct ChordPair (:p1 quaternion.core/Quaternion) (:p2 quaternion.core/Quaternion) (:angle Number)
-          :examples $ []
           :schema $ quote StructDef
-        'comp-chord-fiber $ %{} 'CodeEntry (:doc |)
+        'comp-chord-fiber $ %{} 'CodeEntry
           :code $ quote $ defn comp-chord-fiber (states)
             let
                 cursor $ :path states
@@ -68,9 +65,8 @@
                               , 80 70
                             :opacity 0.5
                             :transparent true
-          :examples $ []
           :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Shape) (:features :js-ffi)
-        'generate-segment $ %{} 'CodeEntry (:doc |)
+        'generate-segment $ %{} 'CodeEntry
           :code $ quote $ defn generate-segment ()
             let
                 rand-fn $ js-cast rand $ Fn Number (-> Number)
@@ -91,9 +87,8 @@
                   * r2 $ cos angle2
                   , dy2 $ * r2 (sin angle2)
               ChordPair :p1 p1 :p2 p2 :angle angle2
-          :examples $ []
           :schema $ quote $ Fn (-> ChordPair) (:features :js-ffi)
-        'lerp-chord $ %{} 'CodeEntry (:doc |)
+        'lerp-chord $ %{} 'CodeEntry
           :code $ quote $ defn lerp-chord (p1 p2)
             let
                 n 40
@@ -110,22 +105,20 @@
                         , 0 0 0
                       &q* p2 $ quaternion (pow ratio 2) 0 0 0
                 append p2
-          :examples $ []
           :schema $ quote $ Fn quaternion.core/Quaternion quaternion.core/Quaternion
             -> $ List quaternion.core/Quaternion
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.chord-fiber
-          :require
-            quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text line tube mesh-line
-            quatrefoil.core :refer $ defcomp >> hslx
-            quatrefoil.comp.control :refer $ comp-pin-point
-            quatrefoil.app.materials :refer $ cover-line
-            quaternion.core :refer $ quaternion &q+ &q- &q*
-            app.comp.tabs :refer $ comp-tabs
-            |@calcit/std :refer $ rand rand_between
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.chord-fiber $ :require
+          quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text line tube mesh-line
+          quatrefoil.core :refer $ defcomp >> hslx
+          quatrefoil.comp.control :refer $ comp-pin-point
+          quatrefoil.app.materials :refer $ cover-line
+          quaternion.core :refer $ quaternion &q+ &q- &q*
+          app.comp.tabs :refer $ comp-tabs
+          |@calcit/std :refer $ rand rand_between
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (store)
             let
                 cursor $ []
@@ -170,9 +163,8 @@
                     :position $ [] 20 40 50
                   ; point-light $ {} (:color 0xffffff) (:intensity 2) (:distance 200)
                     :position $ [] 0 60 0
-          :examples $ []
           :schema $ quote $ Fn app.updater/SceneState (-> quatrefoil.schema/Component) (:features :io :state)
-        'comp-ruled-surface $ %{} 'CodeEntry (:doc |)
+        'comp-ruled-surface $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-ruled-surface (states)
             let
                 cursor $ :path states
@@ -255,25 +247,23 @@
                         :color $ hslx
                           * 360 $ quatrefoil.core/js-number $ js/Math.random
                           , 100 80
-          :examples $ []
           :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Component) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require
-            quatrefoil.alias :refer $ group box sphere point-light ambient-light scene text line tube mesh-line
-            quatrefoil.core :refer $ defcomp hslx
-            quatrefoil.comp.control :refer $ comp-pin-point
-            quatrefoil.app.materials :refer $ cover-line
-            app.comp.fractal-line :refer $ comp-fractal-line
-            app.comp.fractal-tree :refer $ comp-fractal-tree
-            app.comp.tabs :refer $ comp-tabs
-            app.comp.chord-fiber :refer $ comp-chord-fiber
-            app.comp.cycloid :refer $ comp-cycloid-mesh
-            quaternion.vector :as vector
-            quatrefoil.util.core :refer $ require-decoded
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require
+          quatrefoil.alias :refer $ group box sphere point-light ambient-light scene text line tube mesh-line
+          quatrefoil.core :refer $ defcomp hslx
+          quatrefoil.comp.control :refer $ comp-pin-point
+          quatrefoil.app.materials :refer $ cover-line
+          app.comp.fractal-line :refer $ comp-fractal-line
+          app.comp.fractal-tree :refer $ comp-fractal-tree
+          app.comp.tabs :refer $ comp-tabs
+          app.comp.chord-fiber :refer $ comp-chord-fiber
+          app.comp.cycloid :refer $ comp-cycloid-mesh
+          quaternion.vector :as vector
+          quatrefoil.util.core :refer $ require-decoded
     'app.comp.cycloid $ %{} 'FileEntry
       :defs $ {}
-        'comp-cycloid-mesh $ %{} 'CodeEntry (:doc |)
+        'comp-cycloid-mesh $ %{} 'CodeEntry
           :code $ quote $ defn comp-cycloid-mesh (states)
             let
                 cursor $ :path states
@@ -391,7 +381,6 @@
                   :segments $ gen-trail r1 theta1 r2 theta2 r3 theta3 size jump v
                   :position $ [] 0 0 0
                   :material $ {} (:kind :line-basic) (:color 0xffc6a0) (:transparent true) (:opacity 0.8) (:linewidth 0.1)
-          :examples $ []
           :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Shape) (:features :io :js-ffi :state)
         'gen-trail $ %{} 'CodeEntry
           :doc "|Generate a list of fixed endpoint pairs; each endpoint is an xyz Number Tuple. Preserve point order and the original cycloid formula."
@@ -421,20 +410,18 @@
                     Tuple (Tuple Number Number Number) (Tuple Number Number Number)
                   [] (calc-position idx)
                     calc-position $ + idx jump
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number Number Number Number Number
             -> $ List $ Tuple (Tuple Number Number Number) (Tuple Number Number Number)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.cycloid
-          :require
-            quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text line tube mesh-line line-segments
-            quatrefoil.core :refer $ defcomp >> hslx
-            quatrefoil.comp.control :refer $ comp-pin-point comp-value
-            quatrefoil.app.materials :refer $ cover-line
-            quaternion.vector :as vector
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.cycloid $ :require
+          quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text line tube mesh-line line-segments
+          quatrefoil.core :refer $ defcomp >> hslx
+          quatrefoil.comp.control :refer $ comp-pin-point comp-value
+          quatrefoil.app.materials :refer $ cover-line
+          quaternion.vector :as vector
     'app.comp.fractal-line $ %{} 'FileEntry
       :defs $ {}
-        'build-fractal-path $ %{} 'CodeEntry (:doc |)
+        'build-fractal-path $ %{} 'CodeEntry
           :code $ quote $ defn build-fractal-path (tab)
             match tab
               :ice $ fold-line4 9 (quaternion 0 0 0 0) (quaternion 0 100 0 0) (quaternion 27 0 0 0) (quaternion 23 0 -18 0) (quaternion 27 0 0 -18) (quaternion 23 0 0 0)
@@ -469,11 +456,10 @@
                 , 0.08
               _ $ do (js/console.log |unknown tab)
                 [] (quaternion 0 0 0 0) (quaternion 0 0 40 0) (quaternion 0 40 0 0) (quaternion 0 0 0 0)
-          :examples $ []
           :schema $ quote $ Fn Tag
             -> $ List quaternion.core/Quaternion
             :features :io :js-ffi
-        'comp-fractal-line $ %{} 'CodeEntry (:doc |)
+        'comp-fractal-line $ %{} 'CodeEntry
           :code $ quote $ defn comp-fractal-line (states)
             let
                 cursor $ :path states
@@ -501,9 +487,8 @@
                     [] 0 0 0
                   :position $ [] 5 -10 0
                   :material $ {} (:kind :line-basic) (:color 0xffa6a0) (:transparent true) (:opacity 0.6) (:linewidth 0.1)
-          :examples $ []
           :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Shape) (:features :io :js-ffi :state)
-        'fold-line2 $ %{} 'CodeEntry (:doc |)
+        'fold-line2 $ %{} 'CodeEntry
           :code $ quote $ defn fold-line2 (level base v a b full' minimal-seg)
             let
                 v' $ &q* v full'
@@ -517,10 +502,9 @@
                   fold-line2 (dec level) base branch-a a b full' minimal-seg
                   fold-line2 (dec level) (&q+ base branch-a) (&q- branch-b branch-a) a b full' minimal-seg
                   fold-line2 (dec level) (&q+ base branch-b) (&q- v branch-b) a b full' minimal-seg
-          :examples $ []
           :schema $ quote $ Fn Number quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion Number
             -> $ List quaternion.core/Quaternion
-        'fold-line3 $ %{} 'CodeEntry (:doc |)
+        'fold-line3 $ %{} 'CodeEntry
           :code $ quote $ defn fold-line3 (level base v a b c full' minimal-seg)
             let
                 v' $ &q* v full'
@@ -536,10 +520,9 @@
                   fold-line3 (dec level) (&q+ base branch-a) (&q- branch-b branch-a) a b c full' minimal-seg
                   fold-line3 (dec level) (&q+ base branch-b) (&q- branch-c branch-b) a b c full' minimal-seg
                   fold-line3 (dec level) (&q+ base branch-c) (&q- v branch-c) a b c full' minimal-seg
-          :examples $ []
           :schema $ quote $ Fn Number quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion Number
             -> $ List quaternion.core/Quaternion
-        'fold-line4 $ %{} 'CodeEntry (:doc |)
+        'fold-line4 $ %{} 'CodeEntry
           :code $ quote $ defn fold-line4
             level base v a b c d full' minimal-seg
             let
@@ -558,10 +541,9 @@
                   fold-line4 (dec level) (&q+ base branch-b) (&q- branch-c branch-b) a b c d full' minimal-seg
                   fold-line4 (dec level) (&q+ base branch-c) (&q- branch-d branch-c) a b c d full' minimal-seg
                   fold-line4 (dec level) (&q+ base branch-d) (&q- v branch-d) a b c d full' minimal-seg
-          :examples $ []
           :schema $ quote $ Fn Number quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion Number
             -> $ List quaternion.core/Quaternion
-        'fold-line5 $ %{} 'CodeEntry (:doc |)
+        'fold-line5 $ %{} 'CodeEntry
           :code $ quote $ defn fold-line5
             level base v a b c d e full' minimal-seg
             let
@@ -582,10 +564,9 @@
                   fold-line5 (dec level) (&q+ base branch-c) (&q- branch-d branch-c) a b c d e full' minimal-seg
                   fold-line5 (dec level) (&q+ base branch-d) (&q- branch-e branch-d) a b c d e full' minimal-seg
                   fold-line5 (dec level) (&q+ base branch-e) (&q- v branch-e) a b c d e full' minimal-seg
-          :examples $ []
           :schema $ quote $ Fn Number quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion Number
             -> $ List quaternion.core/Quaternion
-        'fold-line5-caltrop $ %{} 'CodeEntry (:doc |)
+        'fold-line5-caltrop $ %{} 'CodeEntry
           :code $ quote $ defn fold-line5-caltrop
             level base v a b c d e full' minimal-seg
             let
@@ -608,18 +589,16 @@
                     &q- branch-e $ noted "|has typo here but got really interesting result" branch-e
                     , a b c d e full' minimal-seg
                   fold-line5-caltrop (dec level) (&q+ base branch-e) (&q- v branch-e) a b c d e full' minimal-seg
-          :examples $ []
           :schema $ quote $ Fn Number quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion Number
             -> $ List quaternion.core/Quaternion
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.fractal-line
-          :require
-            quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text line tube mesh-line
-            quatrefoil.core :refer $ defcomp >> hslx
-            quatrefoil.comp.control :refer $ comp-pin-point
-            quatrefoil.app.materials :refer $ cover-line
-            quaternion.core :refer $ v-scale v+ &v+ &q+ &q- &q* q-inverse q-length2 quaternion
-            app.comp.tabs :refer $ comp-tabs
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.fractal-line $ :require
+          quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text line tube mesh-line
+          quatrefoil.core :refer $ defcomp >> hslx
+          quatrefoil.comp.control :refer $ comp-pin-point
+          quatrefoil.app.materials :refer $ cover-line
+          quaternion.core :refer $ v-scale v+ &v+ &q+ &q- &q* q-inverse q-length2 quaternion
+          app.comp.tabs :refer $ comp-tabs
     'app.comp.fractal-tree $ %{} 'FileEntry
       :defs $ {}
         'build-fractal-tree $ %{} 'CodeEntry
@@ -674,11 +653,10 @@
                   &q* (quaternion -8 0 0 8) inv
                   , 0.01
               _ $ [] $ [] (quaternion 0 0 0 0) (quaternion 0 10 0 0)
-          :examples $ []
           :schema $ quote $ Fn Tag
             -> $ List $ Tuple quaternion.core/Quaternion quaternion.core/Quaternion
             :features :io
-        'comp-fractal-tree $ %{} 'CodeEntry (:doc |)
+        'comp-fractal-tree $ %{} 'CodeEntry
           :code $ quote $ defn comp-fractal-tree (states)
             let
                 cursor $ :path states
@@ -703,7 +681,6 @@
                           [] x y z
                   :position $ [] 0 0 0
                   :material $ {} (:kind :line-basic) (:color 0xffb6b0) (:transparent true) (:opacity 0.4) (:linewidth 0.3)
-          :examples $ []
           :schema $ quote $ Fn app.updater/SceneCursor (-> quatrefoil.schema/Shape) (:features :io :js-ffi :state)
         'expand-branch3 $ %{} 'CodeEntry
           :doc "|Expand the original three-branch recursion into fixed two-Quaternion segments without changing cutoff or traversal order."
@@ -725,7 +702,6 @@
                   expand-branch3 (dec level) p0 branch-a a b c minimal-seg
                   expand-branch3 (dec level) p0 branch-b a b c minimal-seg
                   expand-branch3 (dec level) p0 branch-c a b c minimal-seg
-          :examples $ []
           :schema $ quote $ Fn Number quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion Number
             -> $ List $ Tuple quaternion.core/Quaternion quaternion.core/Quaternion
         'expand-branch4 $ %{} 'CodeEntry
@@ -751,28 +727,25 @@
                   expand-branch4 (dec level) p0 branch-b a b c d minimal-seg
                   expand-branch4 (dec level) p0 branch-c a b c d minimal-seg
                   expand-branch4 (dec level) p0 branch-d a b c d minimal-seg
-          :examples $ []
           :schema $ quote $ Fn Number quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion quaternion.core/Quaternion Number
             -> $ List $ Tuple quaternion.core/Quaternion quaternion.core/Quaternion
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.fractal-tree
-          :require
-            quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text line line-segments tube mesh-line
-            quatrefoil.core :refer $ defcomp >> hslx
-            quatrefoil.comp.control :refer $ comp-pin-point
-            quatrefoil.app.materials :refer $ cover-line
-            quaternion.core :refer $ v-scale v+ &v+ &q+ &q- &q* q-inverse q-length2 quaternion
-            app.comp.tabs :refer $ comp-tabs
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.fractal-tree $ :require
+          quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text line line-segments tube mesh-line
+          quatrefoil.core :refer $ defcomp >> hslx
+          quatrefoil.comp.control :refer $ comp-pin-point
+          quatrefoil.app.materials :refer $ cover-line
+          quaternion.core :refer $ v-scale v+ &v+ &q+ &q- &q* q-inverse q-length2 quaternion
+          app.comp.tabs :refer $ comp-tabs
     'app.comp.tabs $ %{} 'FileEntry
       :defs $ {}
-        'TabsOptions $ %{} 'CodeEntry (:doc |)
+        'TabsOptions $ %{} 'CodeEntry
           :code $ quote $ defstruct TabsOptions
             :tabs $ List Tag
             :selected Tag
             :position quaternion.vector/V3
-          :examples $ []
           :schema $ quote StructDef
-        'comp-tabs $ %{} 'CodeEntry (:doc |)
+        'comp-tabs $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-tabs (options on-change)
             let
                 selected-tab $ :selected options
@@ -799,27 +772,24 @@
                       :material $ {} (:kind :mesh-lambert) (:color 0xffffaa) (:opacity 0.4) (:transparent true)
                       :size 1.4
                       :depth 0.1
-          :examples $ []
           :schema $ quote $ Fn TabsOptions
             Fn Tag quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
             -> quatrefoil.schema/Component
             :features :io :js-ffi :state
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.tabs
-          :require
-            quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text line tube mesh-line
-            quatrefoil.core :refer $ defcomp >> hslx
-            quatrefoil.comp.control :refer $ comp-pin-point
-            quatrefoil.app.materials :refer $ cover-line
-            quaternion.vector :as vector
-            quatrefoil.util.core :refer $ require-decoded
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.tabs $ :require
+          quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text line tube mesh-line
+          quatrefoil.core :refer $ defcomp >> hslx
+          quatrefoil.comp.control :refer $ comp-pin-point
+          quatrefoil.app.materials :refer $ cover-line
+          quaternion.vector :as vector
+          quatrefoil.util.core :refer $ require-decoded
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*store $ %{} 'CodeEntry (:doc |)
+        '*store $ %{} 'CodeEntry
           :code $ quote $ defref *store app.updater/empty-scene-state
-          :examples $ []
           :schema $ quote $ Ref app.updater/SceneState
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (op data)
             if (list? op)
               reset! *store $ updater @*store
@@ -835,9 +805,8 @@
                 , &unit
             render-app!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn Action Payload (-> Unit) (:generics Action Payload) (:features :io :js-ffi :state) (:open :decode)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
             (js-cast inject_tree_methods (Fn (-> Unit)))
             set-perspective-camera! $ {} (:fov 45) (:near 0.1) (:far 1000)
@@ -854,9 +823,8 @@
             init-controls!
             println "|App started!"
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             let
                 show! $ js-cast hud! $ Fn String (JsNullish String) (-> Unit)
@@ -864,59 +832,51 @@
                 show! |error $ str build-errors
                 do (show! |ok~ nil) (clear-cache!) (clear-control-loop!) (handle-control-events) (render-app!) (calcit.js/set! js/window.onkeydown handle-key-event) (println "|Code updated.")
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! () (; println "|Render app:")
             render-canvas! (comp-container @*store) dispatch!
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            quatrefoil.core :refer $ render-canvas! init-controls! *global-tree clear-cache! init-renderer! handle-key-event handle-control-events
-            app.comp.container :refer $ comp-container
-            app.updater :refer $ updater
-            |three :as THREE
-            touch-control.core :refer $ render-control! start-control-loop! clear-control-loop!
-            |bottom-tip :default hud!
-            |./calcit.build-errors :default build-errors
-            quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
-            |@quatrefoil/utils :refer $ inject_tree_methods
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          quatrefoil.core :refer $ render-canvas! init-controls! *global-tree clear-cache! init-renderer! handle-key-event handle-control-events
+          app.comp.container :refer $ comp-container
+          app.updater :refer $ updater
+          |three :as THREE
+          touch-control.core :refer $ render-control! start-control-loop! clear-control-loop!
+          |bottom-tip :default hud!
+          |./calcit.build-errors :default build-errors
+          quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
+          |@quatrefoil/utils :refer $ inject_tree_methods
     'app.updater $ %{} 'FileEntry
       :defs $ {}
-        'SceneCursor $ %{} 'CodeEntry (:doc |)
+        'SceneCursor $ %{} 'CodeEntry
           :code $ quote $ defstruct SceneCursor
             :path $ List Tag
             :data $ Option $ Map Tag app.updater/SceneValue
-          :examples $ []
           :schema $ quote StructDef
-        'SceneState $ %{} 'CodeEntry (:doc |)
+        'SceneState $ %{} 'CodeEntry
           :code $ quote $ defstruct SceneState
             :children $ Map Tag SceneState
             :data $ Option $ Map Tag SceneValue
-          :examples $ []
           :schema $ quote StructDef
-        'SceneValue $ %{} 'CodeEntry (:doc |)
+        'SceneValue $ %{} 'CodeEntry
           :code $ quote $ defunion SceneValue Tag Number quaternion.vector/V3
             List $ List Number
-          :examples $ []
           :schema $ quote UnionDef
-        'empty-scene-state $ %{} 'CodeEntry (:doc |)
+        'empty-scene-state $ %{} 'CodeEntry
           :code $ quote $ def empty-scene-state
             SceneState :children ({}) :data None
-          :examples $ []
           :schema $ quote SceneState
-        'read-scene-cursor $ %{} 'CodeEntry (:doc |)
+        'read-scene-cursor $ %{} 'CodeEntry
           :code $ quote $ defn read-scene-cursor (store branch)
             let
                 child $ get (:children store) branch
               SceneCursor :path ([] branch) :data $ .fold child
                 fn () None
                 fn (node) (:data node)
-          :examples $ []
           :schema $ quote $ Fn SceneState Tag (-> SceneCursor)
-        'updater $ %{} 'CodeEntry (:doc |)
+        'updater $ %{} 'CodeEntry
           :code $ quote $ defn updater (store cursor data)
             match (first cursor)
               (:none)
@@ -926,7 +886,6 @@
                     children $ :children store
                     child $ .unwrap-or (get children key) empty-scene-state
                   assoc store :children $ assoc children key $ updater child (rest cursor) data
-          :examples $ []
           :schema $ quote $ Fn SceneState (List Tag) (Map Tag SceneValue) (-> SceneState)
           :tests $ [] $ %{} 'TestEntry (:name |preserves-scene-branches)
             :code $ quote $ let
@@ -950,5 +909,5 @@
                 :data $ .unwrap $ get
                   :children $ .unwrap $ get (:children changed) :chord-fiber
                   , :detail
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.updater
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.updater
