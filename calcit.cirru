@@ -3,8 +3,8 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :modules $ [] |touch-control/ |pointed-prompt/ |quatrefoil/ |quaternion/
+    {} (:init-fn 'app.main/main!) (:reload-fn 'app.main/reload!) (:target :browser)
+      :modules $ []
   :files $ {}
     'app.comp.chord-fiber $ %{} 'FileEntry
       :defs $ {}
@@ -39,10 +39,10 @@
                                     [] w1 x1 y1 z1 w2 x2 y2 z2 angle
                         d! cursor $ assoc state :fibers pairs
                 group ({}) & $ ->
-                  quatrefoil.util.core/require-decoded $ try-decode-map-as
-                      get state :fibers
-                      , .unwrap
-                    List $ List Number
+                  match (get state :fibers)
+                    (:some raw)
+                      quatrefoil.util.core/require-decoded $ try-decode-map-as raw $ List (List Number)
+                    (:none) ([])
                   map $ fn (nums)
                     let
                         n-at $ fn (i)
@@ -124,10 +124,10 @@
                 cursor $ []
                 state $ .unwrap-or (:data store)
                   {} $ :tab :fractal-line
-                tab $ quatrefoil.util.core/require-decoded $ try-decode-map-as
-                    get state :tab
-                    , .unwrap
-                  , 'Tag
+                tab $ match (get state :tab)
+                  (:some raw)
+                    quatrefoil.util.core/require-decoded $ try-decode-map-as raw $ quote Tag
+                  (:none) :fractal-line
                 scaled 0.02
               scene ({})
                 group
@@ -174,22 +174,22 @@
                     :s1 $ vector/v3 10 0 0
                     :e0 $ vector/v3 0 10 1
                     :e1 $ vector/v3 10 10 1
-                s0 $ require-decoded $ try-decode-map-as
-                    get state :s0
-                    , .unwrap
-                  , 'quaternion.vector/V3
-                s1 $ require-decoded $ try-decode-map-as
-                    get state :s1
-                    , .unwrap
-                  , 'quaternion.vector/V3
-                e0 $ require-decoded $ try-decode-map-as
-                    get state :e0
-                    , .unwrap
-                  , 'quaternion.vector/V3
-                e1 $ require-decoded $ try-decode-map-as
-                    get state :e1
-                    , .unwrap
-                  , 'quaternion.vector/V3
+                s0 $ match (get state :s0)
+                  (:some raw)
+                    require-decoded $ try-decode-map-as raw $ quote quaternion.vector/V3
+                  (:none) (vector/v3 0 0 0)
+                s1 $ match (get state :s1)
+                  (:some raw)
+                    require-decoded $ try-decode-map-as raw $ quote quaternion.vector/V3
+                  (:none) (vector/v3 10 0 0)
+                e0 $ match (get state :e0)
+                  (:some raw)
+                    require-decoded $ try-decode-map-as raw $ quote quaternion.vector/V3
+                  (:none) (vector/v3 0 10 1)
+                e1 $ match (get state :e1)
+                  (:some raw)
+                    require-decoded $ try-decode-map-as raw $ quote quaternion.vector/V3
+                  (:none) (vector/v3 10 10 1)
                 step 40
                 v0 $ vector/v-scale (vector/&v- e0 s0) (/ 1 step)
                 v1 $ vector/v-scale (vector/&v- e1 s1) (/ 1 step)
@@ -271,42 +271,42 @@
                   assert-type
                     {} (:shape :zero) (:r1 10) (:theta1 0.09) (:r2 5) (:theta2 0.12) (:r3 0) (:theta3 0.16) (:size 600) (:v 1) (:jump 10)
                     Map Tag app.updater/SceneValue
-                r1 $ quatrefoil.util.core/require-decoded $ try-decode-map-as
-                    get state :r1
-                    , .unwrap
-                  , 'Number
-                theta1 $ quatrefoil.util.core/require-decoded $ try-decode-map-as
-                    get state :theta1
-                    , .unwrap
-                  , 'Number
-                r2 $ quatrefoil.util.core/require-decoded $ try-decode-map-as
-                    get state :r2
-                    , .unwrap
-                  , 'Number
-                theta2 $ quatrefoil.util.core/require-decoded $ try-decode-map-as
-                    get state :theta2
-                    , .unwrap
-                  , 'Number
-                r3 $ quatrefoil.util.core/require-decoded $ try-decode-map-as
-                    get state :r3
-                    , .unwrap
-                  , 'Number
-                theta3 $ quatrefoil.util.core/require-decoded $ try-decode-map-as
-                    get state :theta3
-                    , .unwrap
-                  , 'Number
-                size $ quatrefoil.util.core/require-decoded $ try-decode-map-as
-                    get state :size
-                    , .unwrap
-                  , 'Number
-                jump $ quatrefoil.util.core/require-decoded $ try-decode-map-as
-                    get state :jump
-                    , .unwrap
-                  , 'Number
-                v $ quatrefoil.util.core/require-decoded $ try-decode-map-as
-                    get state :v
-                    , .unwrap
-                  , 'Number
+                r1 $ match (get state :r1)
+                  (:some raw)
+                    quatrefoil.util.core/require-decoded $ try-decode-map-as raw $ quote Number
+                  (:none) 10
+                theta1 $ match (get state :theta1)
+                  (:some raw)
+                    quatrefoil.util.core/require-decoded $ try-decode-map-as raw $ quote Number
+                  (:none) 0.09
+                r2 $ match (get state :r2)
+                  (:some raw)
+                    quatrefoil.util.core/require-decoded $ try-decode-map-as raw $ quote Number
+                  (:none) 5
+                theta2 $ match (get state :theta2)
+                  (:some raw)
+                    quatrefoil.util.core/require-decoded $ try-decode-map-as raw $ quote Number
+                  (:none) 0.12
+                r3 $ match (get state :r3)
+                  (:some raw)
+                    quatrefoil.util.core/require-decoded $ try-decode-map-as raw $ quote Number
+                  (:none) 0
+                theta3 $ match (get state :theta3)
+                  (:some raw)
+                    quatrefoil.util.core/require-decoded $ try-decode-map-as raw $ quote Number
+                  (:none) 0.16
+                size $ match (get state :size)
+                  (:some raw)
+                    quatrefoil.util.core/require-decoded $ try-decode-map-as raw $ quote Number
+                  (:none) 600
+                jump $ match (get state :jump)
+                  (:some raw)
+                    quatrefoil.util.core/require-decoded $ try-decode-map-as raw $ quote Number
+                  (:none) 10
+                v $ match (get state :v)
+                  (:some raw)
+                    quatrefoil.util.core/require-decoded $ try-decode-map-as raw $ quote Number
+                  (:none) 1
                 theta-bound $ [] 0.001 0.6
                 color $ hslx 200 90 70
               group ({})
@@ -465,10 +465,10 @@
                 cursor $ :path states
                 state $ .unwrap-or (:data states)
                   {} $ :shape :zero
-                shape $ quatrefoil.util.core/require-decoded $ try-decode-map-as
-                    get state :shape
-                    , .unwrap
-                  , 'Tag
+                shape $ match (get state :shape)
+                  (:some raw)
+                    quatrefoil.util.core/require-decoded $ try-decode-map-as raw $ quote Tag
+                  (:none) :zero
               group ({})
                 comp-tabs
                   app.comp.tabs/TabsOptions :selected shape :tabs
@@ -662,10 +662,10 @@
                 cursor $ :path states
                 state $ .unwrap-or (:data states)
                   {} $ :shape :tree
-                shape $ quatrefoil.util.core/require-decoded $ try-decode-map-as
-                    get state :shape
-                    , .unwrap
-                  , 'Tag
+                shape $ match (get state :shape)
+                  (:some raw)
+                    quatrefoil.util.core/require-decoded $ try-decode-map-as raw $ quote Tag
+                  (:none) :tree
               group ({})
                 comp-tabs
                   app.comp.tabs/TabsOptions :selected shape :tabs ([] :tree :cubes :umbrella3 :umbrella4 :crystal :try) :position $ quaternion.vector/v3 -55 20 0
@@ -830,7 +830,15 @@
                 show! $ js-cast hud! $ Fn String (JsNullish String) (-> Unit)
               if (js-present? build-errors)
                 show! |error $ str build-errors
-                do (show! |ok~ nil) (clear-cache!) (clear-control-loop!) (handle-control-events) (render-app!) (calcit.js/set! js/window.onkeydown handle-key-event) (println "|Code updated.")
+                do
+                    js-cast hud! $ Fn String $ -> Unit
+                    , |ok~
+                  clear-cache!
+                  clear-control-loop!
+                  handle-control-events
+                  render-app!
+                  calcit.js/set! js/window.onkeydown handle-key-event
+                  println "|Code updated."
             , &unit
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'render-app! $ %{} 'CodeEntry
